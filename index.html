@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyen Hoang Hung, 3D Visualization</title>
+<meta name="description" content="Product renders, interior and architectural visualization made in Blender.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#DCDAD5; --paper:#F3F2EF; --graphite:#22262A; --slate:#5E6469; --rule:#B9B7B1; --tape:#E3B505;
+  --bg:var(--concrete); --ink:var(--graphite); --muted:var(--slate); --surface:var(--paper);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1C1F22;--ink:#E6E4DF;--muted:#9A9FA4;--surface:#25292D;--rule:#3A3F44}}
+:root[data-theme="dark"]{--bg:#1C1F22;--ink:#E6E4DF;--muted:#9A9FA4;--surface:#25292D;--rule:#3A3F44}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,input:focus-visible,video:focus-visible{outline:2px solid var(--tape);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-bottom:1px solid var(--rule)}
+h1{font-size:clamp(30px,6.6vw,74px);overflow-wrap:anywhere;line-height:.95;font-weight:650;font-variation-settings:"wdth" 125;letter-spacing:-.02em}
+.lede{margin-top:18px;max-width:52ch;color:var(--muted);font-size:19px}
+.contact{text-align:right;font-size:15px;line-height:1.8}
+.project{padding:72px 0 24px;border-bottom:1px solid var(--rule)}
+.media{display:grid;gap:16px}
+.media.pair{grid-template-columns:1fr 1fr}
+.media img,.media video{display:block;width:100%;height:auto;background:var(--surface)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding:28px 0 32px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:600;font-variation-settings:"wdth" 112;letter-spacing:-.01em}
+.about p{margin-top:14px;max-width:62ch}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;align-self:start;padding-top:6px}
+dt{color:var(--muted)} dd{font-variant-numeric:tabular-nums}
+.side{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.side .about{grid-template-columns:1fr;gap:28px;padding-top:0}
+/* clay ↔ final comparison */
+.compare{position:relative;overflow:hidden;background:var(--surface);touch-action:pan-y;user-select:none}
+.compare img{display:block;width:100%;height:auto}
+.compare .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}
+.compare .top img{height:100%;object-fit:cover}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:var(--tape);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--cut,50%);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--tape);pointer-events:none;display:grid;place-items:center}
+.compare .knob::before{content:"";width:14px;height:8px;border-left:2px solid #22262A;border-right:2px solid #22262A}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tag{position:absolute;bottom:12px;padding:3px 9px;font-size:13px;background:rgba(34,38,42,.72);color:#F3F2EF;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px}
+.hint{margin-top:10px;font-size:14px;color:var(--muted)}
+.extra{display:block;width:100%;height:auto;margin-top:16px}
+footer{padding:48px 0 64px;color:var(--muted);font-size:15px;max-width:70ch}
+footer p+p{margin-top:10px}
+@media (max-width:860px){
+  .wrap{padding:0 16px}
+  header{grid-template-columns:minmax(0,1fr)}.contact{text-align:left}
+  .media.pair,.about,.side{grid-template-columns:1fr;gap:20px}
+  .project{padding-top:48px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Nguyen Hoang Hung<br>3D visualization</h1>
+    <p class="lede">I make product renders, interior and architectural images in Blender: modelling, materials, lighting and final render, delivered as stills or short video loops.</p>
+  </div>
+  <div class="contact">
+    <div>Based in Vietnam, working remotely</div>
+    <div><a href="mailto:phachuuthien1998@gmail.com">phachuuthien1998@gmail.com</a></div>
+    <div><a href="https://github.com/JJKim8698">github.com/JJKim8698</a></div>
+  </div>
+</header>
+
+<section class="project" aria-labelledby="p1">
+  <div class="media pair">
+    <video src="media/01-serum-turntable.mp4" poster="media/01-serum-poster.jpg" autoplay muted loop playsinline controls aria-label="Turntable video of the serum bottle"></video>
+    <img src="media/01-serum-hero.jpg" alt="Amber glass serum bottle with a gold dropper on a plaster podium" loading="lazy" width="1080" height="1350">
+  </div>
+  <div class="about">
+    <div>
+      <h2 id="p1">Serum bottle, studio turntable</h2>
+      <p>A 6-second turntable loop and a hero still for a skincare product page. The bottle, dropper, liquid and wrapped label are modelled from a lathe profile at real size (30&nbsp;ml), so refraction through the amber glass and the serum level read correctly. The brand “Lumère” is invented for this piece.</p>
+      <p>The loop is rendered in EEVEE for speed; the still is rendered in Cycles for accurate glass.</p>
+    </div>
+    <dl>
+      <dt>Use</dt><dd>E-commerce, ads, social loops</dd>
+      <dt>Modelling</dt><dd>All by me</dd>
+      <dt>Video</dt><dd>1080×1350, 24&nbsp;fps, EEVEE</dd>
+      <dt>Still</dt><dd>1080×1350, Cycles</dd>
+      <dt>Render</dt><dd id="t1">Still 17&nbsp;s, loop 4&nbsp;s per frame</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="project" aria-labelledby="p2">
+  <div class="compare" style="--cut:50%">
+    <img src="media/02-living-room-clay.jpg" alt="Living room, clay render" width="1600" height="1067">
+    <div class="top"><img src="media/02-living-room.jpg" alt="Living room in afternoon sun, final render" width="1600" height="1067"></div>
+    <span class="tag l">Clay</span><span class="tag r">Final</span>
+    <div class="bar"></div><div class="knob"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare clay and final render">
+  </div>
+  <p class="hint">Drag across the image to compare the clay pass with the final render.</p>
+  <div class="about">
+    <div>
+      <h2 id="p2">Living room, afternoon light</h2>
+      <p>An interior still for a real-estate listing or furniture brand. I built the room, the floor-to-ceiling window, the oak slat wall and the garden outside, then lit it with a real sky and low sun so the light falls across the herringbone floor.</p>
+      <p>Furniture and plants are free CC0 models from Poly Haven, placed and dressed by me. On client work I model the client’s own products instead.</p>
+    </div>
+    <dl>
+      <dt>Use</dt><dd>Real estate, interior design, furniture</dd>
+      <dt>Modelling</dt><dd>Room, window, slats, garden: me<br>Furniture: Poly Haven (CC0)</dd>
+      <dt>Image</dt><dd>1600×1067, Cycles</dd>
+      <dt>Render</dt><dd id="t2">1&nbsp;min 46&nbsp;s</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="project" aria-labelledby="p3">
+  <div class="side">
+    <div>
+      <div class="compare" style="--cut:50%">
+        <img src="media/03-townhouse-clay.jpg" alt="Townhouse facade, clay render" width="1080" height="1350">
+        <div class="top"><img src="media/03-townhouse-dusk.jpg" alt="Four-storey townhouse at dusk with warm lights inside" width="1080" height="1350"></div>
+        <span class="tag l">Clay</span><span class="tag r">Final</span>
+        <div class="bar"></div><div class="knob"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare clay and final render">
+      </div>
+      <p class="hint">Drag to compare.</p>
+    </div>
+    <div class="about">
+      <div>
+        <h2 id="p3">Townhouse facade at dusk</h2>
+        <p>A four-storey Vietnamese townhouse on a 5&nbsp;×&nbsp;20&nbsp;m lot, built from the layout produced by my own house-planning web app. Each floor has a different facade layer: a slatted gate, a glass balcony, a full-width timber screen and a planted roof terrace.</p>
+        <p>The camera is set up as an architectural shot, with shifted lens so vertical lines stay straight. Warm interior light against a dusk sky gives the evening mood developers use for sales boards.</p>
+      </div>
+      <dl>
+        <dt>Use</dt><dd>Developers, architects, brokers</dd>
+        <dt>Modelling</dt><dd>House, street, neighbours: me<br>Plants: Poly Haven (CC0)</dd>
+        <dt>Image</dt><dd>1080×1350, Cycles</dd>
+        <dt>Render</dt><dd id="t3">40&nbsp;s</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>All images rendered on a MacBook Pro (M1 Pro). Skies are CC0 HDRIs from Poly Haven. Full credits are in the repository’s CREDITS file.</p>
+  <p>Available for product renders, interior and exterior stills, and short turntable videos.</p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('.compare').forEach(c=>{
+  const r=c.querySelector('input');
+  const set=()=>c.style.setProperty('--cut',r.value+'%');
+  r.addEventListener('input',set); set();
+});
+</script>
+</body>
+</html>
